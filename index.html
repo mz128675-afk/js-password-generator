@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+<meta name="description" content="A strong password generator in the browser — length and character options, copy button, entropy strength meter and a password checker. Built with HTML, CSS and JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <h1>Password <span>Generator</span></h1>
+    <p>Strong passwords, made in your browser. HTML, CSS &amp; JavaScript.</p>
+  </header>
+
+  <section class="card result-panel">
+    <div class="card-body">
+      <div class="result-head">
+        <h2>🔐 Your password</h2>
+        <span id="strengthBadge" class="badge">—</span>
+      </div>
+      <div class="password-row">
+        <input id="passwordOut" type="text" readonly aria-label="Generated password" autocomplete="off" spellcheck="false">
+        <button id="toggleShowBtn" type="button" class="btn btn-outline" aria-pressed="false">Hide</button>
+        <button id="copyBtn" type="button" class="btn btn-copy">Copy</button>
+      </div>
+      <div class="strength-meter" aria-hidden="true">
+        <div id="strengthFill" class="strength-fill"></div>
+      </div>
+      <dl class="breakdown">
+        <div><dt>Strength</dt><dd id="entropyOut">—</dd></div>
+        <div><dt>Character set</dt><dd id="charsetOut">—</dd></div>
+        <div><dt>Length</dt><dd id="lengthOut">—</dd></div>
+      </dl>
+      <p class="hint">Made with the browser's secure random source
+        (<code>crypto.getRandomValues</code>) — never <code>Math.random()</code>,
+        and never sent or saved anywhere.</p>
+      <p id="statusMsg" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-body">
+        <h2>⚙️ Options</h2>
+
+        <label class="form-label" for="lengthInput">Password length</label>
+        <div class="length-row">
+          <input id="lengthRange" type="range" min="4" max="64" step="1" value="16" aria-label="Password length slider">
+          <input id="lengthInput" type="number" min="4" max="64" step="1" value="16" inputmode="numeric" aria-label="Password length">
+        </div>
+        <p class="hint">Drag the slider or type any length from 4 to 64. Longer is stronger — 16 is a good default.</p>
+        <p id="lengthError" class="error" role="alert"></p>
+
+        <p class="form-label">Include</p>
+        <div class="options">
+          <label class="option"><input id="optLower" type="checkbox" checked>
+            <span>Lowercase letters <code>a-z</code></span></label>
+          <label class="option"><input id="optUpper" type="checkbox" checked>
+            <span>UPPERCASE letters <code>A-Z</code></span></label>
+          <label class="option"><input id="optDigits" type="checkbox" checked>
+            <span>Digits <code>0-9</code></span></label>
+          <label class="option"><input id="optSymbols" type="checkbox" checked>
+            <span>Symbols <code>! @ # $ …</code></span></label>
+          <label class="option"><input id="optAmbiguous" type="checkbox">
+            <span>Exclude confusing characters <code>l 1 I O 0</code></span></label>
+        </div>
+        <p id="setsError" class="error" role="alert"></p>
+        <p class="hint">Every password is guaranteed at least one character
+          from each set you choose.</p>
+
+        <button id="generateBtn" type="button" class="btn btn-generate">↻ Generate new password</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <div class="result-head">
+          <h2>🕘 Recent this session</h2>
+          <button id="clearRecentBtn" type="button" class="btn btn-small btn-outline" hidden>Clear</button>
+        </div>
+        <p id="recentEmpty" class="hint">Passwords you generate appear here so you can copy an earlier one.</p>
+        <ul id="recentList" class="recent-list"></ul>
+        <p class="hint">Kept in memory only — this list is <strong>never</strong>
+          saved to localStorage and disappears when you refresh. Passwords
+          should not sit in browser storage.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-body">
+      <h2>🛡️ Check my password's strength</h2>
+      <div class="password-row">
+        <input id="checkInput" type="password" placeholder="Type a password to check…" aria-label="Password to check" autocomplete="off" spellcheck="false">
+        <button id="checkToggleBtn" type="button" class="btn btn-outline" aria-pressed="false">Show</button>
+      </div>
+      <div id="checkResult" class="check-result"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-body">
+      <h2>💡 What makes a password strong?</h2>
+      <p>Strength is <strong>entropy</strong> — how many guesses an attacker
+        needs. It depends on <strong>length</strong> (every extra character
+        multiplies the guesses) and <strong>character set</strong> (lowercase
+        only is 26 possibilities per character; all four sets together are 88).</p>
+      <ul class="guide-list">
+        <li>12 lowercase letters only → 56.4 bits (Fair)</li>
+        <li>12 letters + digits → 71.5 bits (Good)</li>
+        <li>12 letters + digits + symbols → 77.5 bits (Good)</li>
+        <li>16 letters + digits + symbols → 103.4 bits (Very Strong)</li>
+      </ul>
+      <p class="hint">Use a different password for every site, never reuse your
+        email password, and let a password manager remember them for you.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Built by Mirza Zubair · Project #26 in the daily GitHub portfolio series</p>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
